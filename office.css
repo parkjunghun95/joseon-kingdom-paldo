@@ -1,0 +1,831 @@
+/* Military desks. Pixels track the client area, independent of the camera zoom. */
+#warUI:has(>#warOffice){
+  inset:0 auto auto 0;width:var(--desk-w);height:var(--desk-h);
+  transform-origin:0 0;transform:scale(var(--desk-scale));
+  background:radial-gradient(ellipse at center,#10232e52,#0b1a25cf 80%);
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Batang",serif;
+  --navy:#102c3b;--ink:#172d39;--muted:#655842;--rust:#903c29;--teal:#126152;
+  --brass:#bf9250;--pale:#fff4d7;--edge:#c6ae87;
+  --sheet:#fbf2dd;--shadow:#39190526;
+}
+#warOffice{
+  position:relative;width:min(96.6%,1376px,calc(var(--desk-h)*1.788));
+  height:min(95.5%,870px);container:desk / size;
+  color:var(--ink);font-family:"Malgun Gothic",sans-serif;line-height:1.42;letter-spacing:-.028em;
+  display:grid;grid-template-rows:9% 6.65% minmax(0,1fr) 6.8%;border:2px solid #d6ae67;border-radius:8px;
+  box-shadow:0 0 0 2px #12222a,0 17px 65px #06141e91,inset 0 0 28px #89632a26;isolation:isolate;
+  background:linear-gradient(100deg,#f8edd7cb,#fff7e9f2 69%,#f2dfbcdc),url(nujung/sanha.webp) 0 29%/220% 122% no-repeat #faeed3;
+}
+#warOffice.academyDesk{grid-template-rows:10.1% minmax(0,1fr) 8%}
+#warOffice>*{
+  --fine:clamp(13px,min(1.36cqw,2cqh),16px);--copy:clamp(14px,min(1.46cqw,2.21cqh),18px);
+  --base:clamp(15px,min(1.59cqw,2.42cqh),20px);--sub:clamp(17px,min(1.92cqw,2.86cqh),24px);
+  --gap:clamp(6px,1.08cqh,11px);--pad:clamp(11px,1.3cqw,19px);
+  --btn:clamp(32px,5cqh,45px);
+  font-size:var(--copy)
+}
+#warUI #warOffice button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.46em;
+  font-family:inherit;letter-spacing:-.035em;font-weight:700;font-size:var(--copy);line-height:1.36;
+  color:var(--ink);text-shadow:none;min-width:0;padding:.37em .85em;border:1px solid #b69c71;
+  background:linear-gradient(#fffdf3,#f0e3c7);border-radius:5px;
+  box-shadow:0 2px 3px #3319000e,inset 0 1px #fff8;
+  transition:background-color .12s,color .12s,border-color .12s,box-shadow .12s,filter .12s
+}
+#warUI #warOffice button:hover{border-color:#876122;filter:brightness(1.045);box-shadow:inset 0 0 0 1px #c09d56,0 2px 5px #642b0824}
+#warUI #warOffice button:focus-visible{outline:3px solid #197cc0;outline-offset:-3px}
+#warUI #warOffice button.chosen,#warUI #warOffice button.mainAction{
+  color:#ffefc6;background:linear-gradient(125deg,#166e64,#114e4e 65%,#164347);
+  border-color:#164542;text-shadow:0 1px #0b3039;box-shadow:inset 0 0 0 2px #e0c27a61,0 2px 4px #27180329;
+}
+#warUI #warOffice button.danger{color:#8d3324;border-color:#bf8670;background:#ffede2}
+#warUI #warOffice button.mainAction{
+  height:clamp(41px,6.8cqh,61px);font:800 clamp(18px,2.88cqh,25px)/1.2 var(--serif);letter-spacing:.02em;
+  isolation:isolate;position:relative;box-shadow:inset 0 0 0 1px #173a36,inset 0 0 0 2px #d6b97bb8,0 3px 5px #361f102b;
+}
+#warUI #warOffice button.mainAction:is(:hover,:focus-visible){background:linear-gradient(100deg,#187c71,#18574f);color:white}
+#warUI #warOffice button.mainAction:active{filter:brightness(.93)}
+#warOffice :is(button.mainAction,button.full){width:100%}
+#warUI #warOffice button.unavailable,#warUI #warOffice button.muted{background:#ece2cd;color:#796449;border:1px solid #bdab8a;text-shadow:none;box-shadow:none}
+#warOffice .emblem{height:1.17em;width:1.17em;flex-shrink:0;vertical-align:middle}
+#warOffice .icon{width:1.75em;height:1.75em;object-fit:contain;vertical-align:middle}
+#warOffice small{color:var(--muted);font-size:var(--fine);line-height:1.35;font-weight:500}
+#warOffice p{font-size:var(--copy);color:#3b443f;margin:var(--gap) 0;line-height:1.53}
+#warOffice p.fine{font-size:var(--fine);color:#5b5547}
+#warOffice p b{color:#a03c20}
+#warOffice .ok{color:#08795c}
+#warOffice .warn,#warOffice p.notice{color:#a03018}
+#warOffice h2{font:900 clamp(24px,3.7cqh,32px)/1.26 var(--serif);color:var(--navy);margin:.2em 0}
+#warOffice kbd{
+  font:700 .93em/1.58 "Segoe UI","Malgun Gothic",sans-serif;display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.83em;padding:0 .39em;letter-spacing:0;border:1px solid #f7e1b875;
+  color:#ffe7b1;background:#0d202c63;border-radius:4px;box-shadow:0 1px 1px #0004;text-shadow:none
+}
+/* The central bar is lacquered indigo with a geometric flower lattice in gilt. */
+#warOffice>header,#warOffice>footer,#warOffice>.warHold{
+  display:flex;align-items:center;gap:var(--pad);padding:0 1.75cqw;justify-content:space-between;
+  min-width:0;height:auto;position:relative;inset:auto;margin:0;border:0;text-shadow:none
+}
+#warOffice>header,#warOffice>footer{
+  background:url(nujung/silk.svg) 20% 40%/auto 82px,linear-gradient(120deg,#173d45,#112c38 66%,#1c4149);
+  color:var(--pale);border-radius:6px 6px 0 0;border-bottom:2px solid #b88640;
+}
+#warOffice>footer{border-radius:0 0 6px 6px;border-top:2px solid #be9657;border-bottom:none;gap:.8em;color:#fff3d9;font-size:var(--copy)}
+#warOffice .drillKeys{justify-content:space-around;padding:0 1cqw}
+#warOffice .drillKeys>span{display:inline-flex;align-items:center;gap:.52em;font-weight:600;padding:0;border:0;white-space:nowrap}
+#warOffice .titleMark,#warOffice .province{display:flex;align-items:center;gap:.65em}
+#warOffice .titleMark .emblem{
+  width:clamp(34px,5.3cqh,49px);height:auto;padding:.4em;color:#ffe2a1;background:#8d382b;
+  border:1px solid #e4b874;box-shadow:inset 0 0 0 2px #77291e,inset 0 0 0 3px #d99d659c;border-radius:6px
+}
+#warOffice .titleMark strong{font:900 clamp(21px,min(2.31cqw,3.6cqh),33px)/1.1 var(--serif);letter-spacing:.015em;color:#fff0ce}
+#warOffice.academyDesk .titleMark strong{font-size:clamp(25px,4.15cqh,38px)}
+#warOffice .province small{font-weight:600;color:#edca91;border-left:1px solid #c5bb915f;padding-left:.73em}
+#warUI #warOffice :is(header,footer) button{
+  width:auto;padding:0 .82em;height:clamp(30px,4.9cqh,44px);font-size:var(--copy);
+  border:1px solid #bda87788;border-radius:4px;color:#fff0d4;background:#203f49;box-shadow:none
+}
+#warUI #warOffice :is(header,footer) button:hover{background:#396067;border-color:#f3cf82}
+#warUI #warOffice button.backDesk{width:clamp(34px,5.1cqh,46px);height:clamp(34px,5.1cqh,46px);aspect-ratio:1;padding:0;border-radius:50%;background:#122e39;flex-shrink:0}
+#warUI #warOffice button.backDesk .emblem{width:1.4em;height:auto}
+#warUI #warOffice button.backDesk:hover{background:#842d20}
+#warUI #warOffice header .manual{height:clamp(34px,5.55cqh,53px)}
+#warUI #warOffice footer button{font-size:var(--fine);height:clamp(28px,4.87cqh,44px);margin:0}
+#warOffice #warTip{flex:1;color:#eef1e3}
+#warOffice #warTip.safeDrill{font-size:var(--copy);letter-spacing:-.025em;margin-left:.15em;padding-left:1.5em;border-left:1px solid #d5b3695e}
+#warOffice #warTip.warn{color:#ffb79a;font-weight:700}
+#warOffice footer>.emblem{color:#f6c975}
+#warOffice nav{height:100%;display:flex;gap:.35cqw}
+#warUI #warOffice nav button{
+  min-width:9.2cqw;padding:0 1em;height:100%;gap:.45em;border:0;background:transparent;color:#f4e9d1;
+  font-size:var(--base);letter-spacing:.015em;position:relative;border-radius:0
+}
+#warUI #warOffice nav button .emblem{color:#efc884}
+#warUI #warOffice nav button.chosen{
+  color:#fff1ba;box-shadow:inset 0 -4px #f5c772;background:linear-gradient(0deg,#296366d6,#22545c76)
+}
+#warOffice nav button.chosen:after{content:"";position:absolute;bottom:-3px;width:10px;height:10px;transform:rotate(45deg);background:#ffe4a0;border:1px solid #957039}
+#warOffice>.warHold{background:linear-gradient(#e4cd9e5c,#f6e4c0b8);border-bottom:1px solid #bca47799;color:#54432c}
+#warOffice .warHold>span,#warOffice .goodsRow>span{display:flex;align-items:center;gap:.36em;font-weight:600;white-space:nowrap}
+#warOffice .warHold>span.rations{border-left:1px solid #c0a57492;padding-left:2.5cqw}
+#warOffice .warHold b,#warOffice .goodsRow b{color:#1b322e;font-weight:800;font-variant-numeric:tabular-nums}
+#warOffice .warHold .purse{font-size:var(--base);padding-right:2.5cqw;border-right:1px solid #c0a57492}
+#warOffice .warHold .purse b{color:#77451c}
+#warOffice .warHold .rations .emblem{color:#75502b;width:1.35em;height:1.35em}
+#warUI #warOffice .warHold>button{height:clamp(29px,4.8cqh,44px);padding:0 .78em;color:#184b41;border-color:#9f976a;font-size:var(--fine);background:#fff8e5}
+#warOffice .warHold>button small{font-size:.91em;color:#7c4723;font-weight:700;border-left:1px solid #c4ac88;padding-left:.55em}
+
+/* Officer selection. Both training and campaign use the same portrait language. */
+#warOffice .warDesk{
+  display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);padding:1.8cqh 1.68cqw;gap:1.62cqw;
+  min-height:0;min-width:0
+}
+#warOffice .warDesk>*{
+  min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#a57e42 #e4cd9d50;scrollbar-width:thin
+}
+#warOffice .warDesk>aside{
+  padding:var(--pad);border:1px solid #bba06c;border-radius:6px;
+  background:#fff8e9e8;box-shadow:0 3px 10px #795a2820, inset 0 0 0 3px #fbefd2
+}
+#warOffice .warDesk :is(h3,.inscription){
+  display:flex;align-items:center;gap:.46em;margin:1.48cqh 0 var(--gap);
+  font:900 var(--sub)/1.35 var(--serif);color:var(--ink);letter-spacing:.02em
+}
+#warOffice .warDesk h3:first-child{margin-top:0}
+#warOffice .warDesk h3:last-child{margin-bottom:0}
+#warOffice .warDesk h3 small{margin-left:auto;letter-spacing:0;font-family:"Malgun Gothic",sans-serif;font-weight:600;white-space:nowrap}
+#warOffice .warDesk .inscription .emblem{height:1.08em;width:1.08em;color:var(--rust)}
+#warOffice .inscription i{display:block;height:1px;background:linear-gradient(90deg,#ac8b584f,#ac8b58a1);flex:1;margin-inline:.2em .45em;position:relative}
+#warOffice .inscription i:after{position:absolute;content:"";width:5px;height:5px;right:0;top:-2px;background:#bb9052;transform:rotate(45deg)}
+#warOffice .warDesk:is(.generalDesk,.schoolDesk)>div{display:grid;row-gap:0;grid-template-rows:auto minmax(0,1fr) auto 8.9cqh}
+#warOffice .warDesk.schoolDesk>div{grid-template-rows:auto 23cqh auto minmax(0,1fr)}
+#warOffice .heroList,#warOffice .tutors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--gap)}
+#warOffice .tutors{grid-template-columns:repeat(8,minmax(0,1fr))}
+#warOffice .tutors button{grid-column:span 2}
+#warOffice .tutors:has(>:nth-child(7):last-child)>:nth-child(5){grid-column:2/span 2}
+#warUI #warOffice button.officer{
+  display:grid;justify-content:stretch;justify-items:stretch;align-items:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:0;margin:0;min-height:0;overflow:hidden;isolation:isolate;
+  position:relative;gap:0;border:1px solid #b3986f;box-shadow:0 2px 3px #3920041f;background:#fffaea;
+  border-radius:6px
+}
+#warOffice .portraitCut{
+  display:block;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 51% 38%,#fff0cfc9,#f2d5911c 78%),linear-gradient(145deg,#ae885b2e,#dc99514a),url(nujung/sanha.webp) 68% 58%/auto 113%;
+}
+#warOffice .officer:nth-child(3n+1) .portraitCut{background-position:center,center,86% 55%}
+#warOffice .officer:nth-child(3n) .portraitCut{background-position:center,center,55% 55%}
+#warOffice .officer.hired .portraitCut{background-image:radial-gradient(ellipse at 54% 40%,#fff4cf87,#559c9945),linear-gradient(165deg,#90b7ae33,#45998a66),url(nujung/sanha.webp)}
+#warOffice .officer .portraitCut:after{
+  content:"";position:absolute;inset:0;box-shadow:inset 0 0 14px #603f1324;pointer-events:none;
+  background:linear-gradient(0deg,#47250832,transparent 24%)
+}
+#warUI .officerFace{
+ display:inline-block;aspect-ratio:1 / 1;background-image:url(nujung/yeongung.webp);
+ background-size:500% 200%;background-position:var(--column) var(--row);background-repeat:no-repeat;
+ flex-shrink:0;pointer-events:none
+}
+#warOffice :is(.portraitCut,.miniCut,.bust){container-type:size}
+#warOffice :is(.portraitCut,.miniCut,.bust) .officerFace{
+  position:absolute;bottom:-5.5%;left:50%;height:min(101.4%,125cqw);
+  translate:-50% 0;filter:drop-shadow(1px 3px 3px #1d181038)
+}
+#warOffice .miniCut .officerFace{height:103%}
+#warOffice .namePlate{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.17cqh;
+  padding:clamp(3px,.52cqh,6px) 0;height:clamp(43px,7.3cqh,64px);background:linear-gradient(#fffbed,#f6e6bd);
+  border-top:1px solid #bca06e;color:#253337;line-height:1.19
+}
+#warOffice .namePlate>b{font:900 clamp(16px,min(1.75cqw,2.52cqh),22px)/1.24 var(--serif);letter-spacing:.01em}
+#warOffice .namePlate>span{display:flex;align-items:center;justify-content:center;gap:.26em;font-size:var(--fine);color:#654723}
+#warOffice .namePlate .emblem{width:1.08em;height:1.08em}
+#warOffice .officer.hired .namePlate>span{color:var(--teal)}
+#warOffice .officer em,#warOffice .chosenSeal{
+  display:inline-flex;position:absolute;left:0;top:0;color:#e6fff6;background:#185853;
+  border:1px solid #c3b97e;border-width:0 1px 1px 0;border-radius:0 0 5px 0;
+  font-size:var(--fine);font-style:normal;line-height:1.66;padding:0 .45em;align-items:center;justify-content:center;
+  text-shadow:none
+}
+#warOffice .chosenSeal{left:auto;right:0;color:#4f3517;border:0;border-radius:0 0 0 8px;background:#ffdf8b;padding:.25em .33em .34em .4em;box-shadow:0 1px 2px #44230845;z-index:3}
+#warUI #warOffice button.officer.chosen{border:1px solid #84501d;box-shadow:0 0 0 1px #946126,0 3px 6px #26150033;background:#eed193}
+#warOffice .officer.chosen:after,#warOffice .arena.chosen:after{
+  content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px #ffda79;border-radius:5px;pointer-events:none;z-index:2
+}
+#warOffice .officer.chosen .namePlate{background:linear-gradient(140deg,#216159,#103e41);color:#fff8d6;border-color:#dfbe71;text-shadow:none}
+#warOffice .officer.chosen .namePlate>span{color:#ffe6a0}
+#warUI #warOffice button.officer:hover{box-shadow:0 0 0 1px #95561e,0 2px 6px var(--shadow);filter:brightness(1.06)}
+#warOffice .commanders{display:flex;gap:var(--gap);align-items:stretch}
+#warUI #warOffice .commanders button{
+  flex:1;display:flex;justify-content:flex-start;text-align:left;gap:1em;overflow:hidden;
+  padding:0 1em 0 0;border-color:#b79e76;background:#fff9e9
+}
+#warOffice .commanders .miniCut{display:block;height:100%;width:9.8cqh;flex-shrink:0;position:relative;overflow:hidden;background:url(nujung/sanha.webp) 72%/auto 102%;border-right:1px solid #c9ad72}
+#warOffice .commanders small{font-size:var(--fine);font-weight:700;color:var(--teal);line-height:1.3}
+#warOffice .commanders .chief small{color:var(--rust)}
+#warOffice .commanders b{display:block;font-size:var(--base)}
+#warUI #warOffice .commanders button.vacant{color:#715e41;border-style:dashed;justify-content:center;background:#ebdec237;box-shadow:none;gap:1.6em}
+#warOffice .commanders .vacant .emblem{width:1.9em;height:1.9em;padding:.23em;border:1px solid #ab8f5e;border-radius:50%;color:#80673a}
+#warOffice .commanders .vacant small{color:#7a6548}
+#warOffice .arenas{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+#warUI #warOffice button.arena{
+  display:block;border:1px solid #866431;padding:0;overflow:hidden;border-radius:6px;position:relative;isolation:isolate;
+  background:#173140;text-align:left;box-shadow:0 3px 5px #391c1126;text-shadow:0 1px 3px #0b1f33
+}
+#warOffice .arena:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(27deg,#091e2df0 3%,#091d2db5 26%,transparent 60%),var(--arena) 55% 50% /cover;
+}
+#warOffice .arena.drill{--arena:url(nujung/haenggung.webp)}
+#warOffice .arena.seaTrial{--arena:url(nujung/hansan.webp)}
+#warUI #warOffice button.arena.chosen{box-shadow:0 0 0 1px #8f551a,0 4px 8px #3f210132;border:1px solid #8f551a}
+#warUI #warOffice button.arena:not(.chosen):before{filter:saturate(.78) brightness(.87)}
+#warUI #warOffice button.arena:hover:before{filter:saturate(1.1)}
+#warOffice .arena .regionType{
+  position:absolute;top:7%;left:4%;display:inline-flex;align-items:center;gap:.38em;line-height:1.9;
+  background:#802f1afb;border:1px solid #eac78c;color:#fff1c8;padding:0 .66em;
+  border-radius:4px;font-size:var(--fine);box-shadow:0 1px 3px #301e0b40
+}
+#warOffice .arena .regionType kbd{font-size:.92em;line-height:1.36;min-width:1.5em;margin-right:-.25em;background:#09192366;border-color:#f8e5bf99}
+#warOffice .arena.seaTrial .regionType{background:#164962}
+#warOffice .arena .chosenSeal{font-size:var(--base)}
+#warOffice .arena .regionName{position:absolute;bottom:9%;left:6%;color:white}
+#warOffice .arena strong{display:block;font:900 clamp(21px,min(2.47cqw,3.76cqh),32px)/1.2 var(--serif);letter-spacing:-.01em}
+#warOffice .arena small{display:block;color:#ffe6ab;font-weight:700;margin-top:.23em;font-size:var(--copy)}
+
+/* Selected officer and the two distinct effects they contribute. */
+#warOffice .warDesk:is(.generalDesk,.schoolDesk)>aside{
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:0 var(--pad) 1.25cqh
+}
+#warOffice .warDesk:is(.generalDesk,.schoolDesk)>aside>*{flex-shrink:0}
+#warOffice .profile{flex-shrink:0;display:flex;position:relative;align-items:center;gap:1em;
+  overflow:hidden;margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--gap);height:16.3cqh;
+  background:linear-gradient(95deg,#fff8e8b8,transparent 67%),url(nujung/sanha.webp) 50% 48%/cover;
+  border-bottom:1px solid var(--edge);padding:0 var(--pad)
+}
+#warOffice .profile>.officerFace,#warOffice .profile>.troopArt{height:18cqh;width:18cqh}
+#warOffice .profile>.shipArt{height:23cqh;width:23cqh;margin-left:-2cqh}
+#warOffice .profile strong{color:var(--teal);font-size:var(--copy)}
+#warOffice .profile h2{font-weight:900;line-height:1.22;font-size:clamp(25px,4.35cqh,41px);letter-spacing:.05em;margin:.06em 0 .12em}
+#warOffice .profile.biography{height:19cqh;padding-left:1.8cqw;margin-block:0;background-size:100% 100%}
+#warOffice .outfitted .profile.biography{height:16.9cqh}
+#warOffice .biography .caption{z-index:1}
+#warOffice .biography .caption>strong{font-size:var(--fine);letter-spacing:.04em}
+#warOffice .biography .insignia{display:flex;align-items:center;gap:.42em;line-height:1.2;font-weight:700;font-size:var(--base);color:#824517}
+#warOffice .biography .heraldry{
+  display:inline-block;vertical-align:1px;margin-right:.6em;font-weight:700;font-size:var(--fine);line-height:1.45;
+  background:#953823;color:#fff2d4;border-radius:3px;letter-spacing:.06em;padding:.03em .4em;border:1px solid #a65436
+}
+#warOffice .bust{position:absolute;right:2.75%;width:49%;top:0;bottom:0;overflow:hidden}
+#warOffice .bust .officerFace{filter:drop-shadow(3px 1px 0 #fff0d9a3) drop-shadow(-3px 1px 0 #fff0d9a3) drop-shadow(4px 4px 4px #4b251139)}
+#warOffice .technique{display:grid;gap:.68cqh;padding:1.14cqh 0;border-bottom:1px solid #b89b6c69}
+#warOffice .technique>div{display:grid;grid-template-columns:clamp(93px,10cqw,140px) 1fr;align-items:baseline;gap:1cqw}
+#warOffice .technique strong{display:flex;align-items:center;gap:.44em;font-size:var(--copy);color:#116d5d;white-space:nowrap}
+#warOffice .standing strong:before{content:"";height:.59em;width:.59em;transform:rotate(45deg);box-shadow:0 0 0 1px #0b6d64;background:#0c7764;border:2px solid #fff8e5;margin:0 .3em}
+#warOffice .tactic strong{color:#983923}
+#warOffice .tactic kbd{background:#9c3924;border:1px solid #732e1e;color:#ffeac6;font-size:.93em}
+#warOffice .technique p{font-size:var(--copy);text-wrap:balance;line-height:1.43;margin:0;color:#22363b;letter-spacing:-.036em}
+#warOffice .standing b{color:#006556}
+#warOffice .outfitted .technique{padding:1cqh 0;gap:.5cqh;border:none}
+#warOffice .outfitted .technique p{font-size:clamp(13px,min(1.45cqw,2.05cqh),17px);line-height:1.35}
+#warOffice .recruitPanel{flex-grow:1;display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;padding-top:1.5cqh}
+#warOffice .recruitPanel p{margin:.75cqh 0}
+#warOffice .tally{display:flex;align-items:center;padding:1.24cqh 0;background:#f4e6c9;border:1px solid #92774945;border-radius:4px;margin:1cqh 0}
+#warOffice .tally>span{flex:1;text-align:center;border-right:1px solid #a48c625e;font-variant-numeric:tabular-nums}
+#warOffice .tally>span:last-child{border:0}
+#warOffice .tally b{display:block;font-size:var(--sub);color:#57361c}
+#warOffice .tally small{font-size:var(--fine)}
+#warOffice .pair{display:flex;gap:.64em;margin:.8cqh 0}
+#warOffice .pair button{flex:1}
+#warOffice .outfitted .appointments{margin:auto 0 0}
+#warUI #warOffice .appointments button{height:var(--btn);font-size:var(--copy);padding:0 .42em}
+#warOffice .escortSample{
+  display:flex;align-items:center;gap:.45em;color:#f9e9c3;background:radial-gradient(ellipse 24% 155% at 9% 54%,#b19865,#1b444b 84%);
+  border-radius:4px;margin:1.15cqh 0 0;padding-inline:.4em;overflow:hidden;height:9.1cqh;
+}
+#warOffice .escortSample>div{flex-shrink:0;text-align:center}
+#warOffice .escortSample>div>small{display:block;color:#d7e4dc}
+#warOffice .escortSample .troopArt{height:11.8cqh;width:11.8cqh;margin:-.35em -.38em -.5em -.22em;animation:escortBreathe 1.6s steps(8,end) infinite}
+#warOffice .escortSample:hover .troopArt{animation:escortSwing .53s steps(6,end) 1,escortBreathe 1.6s steps(8,end) .53s infinite}
+@media(prefers-reduced-motion:reduce){#warOffice .escortSample .troopArt{animation:none!important}}
+#warOffice .escortSample .tally{flex:1;padding:0;margin:0 0 0 .7em;background:none;border:none}
+#warOffice .escortSample .tally>span{border:0;border-left:1px solid #e0cb9661;line-height:1.31}
+#warOffice .escortSample .tally b{color:#ffe099;font-size:var(--base)}
+#warOffice .escortSample .tally small{color:#fffaea}
+#warOffice .escortSample .tally b span{
+  font:700 clamp(13px,1.54cqw,20px)/1.3 "Segoe UI","Malgun Gothic";letter-spacing:-.03em;white-space:nowrap;border:0
+}
+#warOffice .escortSample .tally b i{font-size:1.1em;line-height:1;font-style:normal;margin-inline:.13em}
+#warOffice .escortSample .raise{color:#99ffd4}
+#warOffice .escortSample .lower{color:#ffbc97}
+#warOffice .escortSample[data-shown]:not([data-shown=""]) .tally{margin-left:.15em}
+#warOffice .escortSample[data-shown]:not([data-shown=""])>div>small{font-size:var(--fine);white-space:nowrap}
+#warOffice .outfitted .inscription{font-size:var(--base);margin:1.14cqh 0 .85cqh}
+#warOffice .kitBag{display:grid;gap:.65cqh}
+#warOffice .gearLine{display:flex;align-items:center;justify-content:space-around;gap:.5cqw}
+#warOffice .gearLine>strong{width:2.25em;color:#59472e;font-size:var(--fine)}
+#warUI #warOffice .gearLine button{
+  flex:1;min-width:min-content;gap:.22em;padding:0 .28em;height:clamp(29px,4.83cqh,44px);font-size:var(--fine);
+  background:#fffdf3;border-color:#c5ad81
+}
+#warUI #warOffice .gearLine button.lacking{background:#f4ebd9;border-color:#baa783;color:#65573e;border-style:dashed}
+#warUI #warOffice .gearLine button.chosen{color:#fff7db;background:#186258;border:1px solid #135b54}
+#warUI #warOffice .gearLine button:hover{color:#632c16;border-color:#99532f;background:#ffe9c0;text-shadow:none}
+#warOffice .gearLine button .icon{height:1.49em;width:1.49em}
+#warOffice .gearLine button small{color:#9c5c26;font-weight:800}
+#warOffice .gearLine button .emblem{width:1.04em;height:1.04em}
+#warOffice .kitNote{
+  font-size:var(--fine);color:#754019;font-weight:600;letter-spacing:-.055em;line-height:1.32;margin:.88cqh 0 0
+}
+#warOffice .schoolUnits{flex:1 0 auto;display:flex;justify-content:center;flex-direction:column;margin:1.06cqh 0}
+#warOffice .schoolCorps{display:flex;gap:.46em;justify-content:space-between}
+#warOffice .schoolCorps>span{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;min-width:0;border-radius:4px;background:#eddebf82;border:1px solid #c29c622f;overflow:hidden;padding-bottom:.32em}
+#warOffice .schoolCorps b{font-size:var(--fine)}
+#warOffice .schoolCorps .troopArt{width:min(10.8cqh,7.2cqw);height:min(10.8cqh,7.2cqw);margin:-.6cqh -.52cqh -1.2cqh}
+#warOffice .schoolCorps .shipArt{width:14.4cqh;height:14.4cqh;margin:-2cqh -2cqh -2.6cqh}
+#warOffice .schoolNavy>span{padding-bottom:.5em}
+#warOffice .schoolNavy b{font-size:var(--copy)}
+#warOffice .schoolNavy span{text-align:center}
+#warOffice .schoolNavy small{display:block}
+#warOffice .testGoal{
+  display:flex;gap:.74em;align-items:center;padding:1.18cqh .86em;background:#f0e0bf;border:1px solid #bd945745;
+  border-radius:5px;margin-bottom:1.4cqh
+}
+#warOffice .testGoal>div{display:flex;align-items:center;gap:.34em;color:#844121;white-space:nowrap}
+#warOffice .testGoal p{font-size:var(--copy);text-wrap:balance;margin:0;line-height:1.43;border-left:1px solid #b09360a3;padding-left:.86em}
+#warOffice .schoolDesk button.mainAction kbd{font-size:var(--fine);position:absolute;right:1.1em}
+
+/* Barracks, naval yard and embarked veterans. */
+#warOffice .armyList,#warOffice .fleetList{display:grid;gap:.84cqh}
+#warUI #warOffice .armyList button{
+  display:grid;grid-template-columns:6.6cqw 7cqw minmax(0,1fr) 17%;align-items:center;
+  height:8.87cqh;gap:1.18cqw;text-align:left;padding:0 1em 0 0;overflow:hidden;
+  background:linear-gradient(98deg,#d1bc8b 0%,#f2e2bd 17%,#fff7e5 78%);
+}
+#warOffice .armyList .troopArt{width:11.2cqh;height:11.2cqh;margin:-1.5cqh 0 -1.15cqh -.3cqh}
+#warOffice .armyList strong{font:900 var(--sub)/1.3 var(--serif)}
+#warOffice .armyList small{display:block;white-space:nowrap;font-size:var(--fine);letter-spacing:-.05em;margin-top:.1em}
+#warOffice .armyList button span:last-child{text-align:right;color:#814415}
+#warUI #warOffice .armyList button.chosen,#warUI #warOffice .fleetList button.chosen{
+  background:linear-gradient(102deg,#54726a,#175556 32%,#143a41);box-shadow:inset 0 0 0 2px #d1b471;color:#fff4d5;
+}
+#warOffice .armyList button.chosen span:last-child{color:#ffe696}
+#warOffice .armyList button.chosen small,#warOffice .crewList .chosen small{color:#ffe7b2}
+#warOffice .goodsRow{
+  display:flex;align-items:center;justify-content:space-around;padding:.42em .28em;border:1px solid var(--edge);
+  background:#fff5df;border-radius:4px;font-size:var(--copy)
+}
+#warOffice .armyDesk>div .fine{margin:1cqh 0 0;letter-spacing:-.048em}
+#warOffice .goodsRow>span{gap:.26em}
+#warOffice .goodsRow b{color:#8a5127}
+#warOffice .goodsRow .icon{width:1.59em;height:1.59em}
+#warOffice .vets{display:flex;flex-wrap:wrap;gap:.4em;font-size:var(--copy);color:#624d33}
+#warUI #warOffice .vets button{padding:.42em .31em;font-size:var(--fine);flex:1;min-width:8em}
+#warUI #warOffice .vets button.aboard{color:#1b5458;border-color:#7fa393;background:#e3eee4}
+#warOffice .warDesk .ability,#warOffice .warDesk .risk{
+  background:#e4eddc;color:#184c40;border:1px solid #b4c8a3;padding:.53em .72em;
+  border-radius:4px;font-size:var(--copy);margin:var(--gap) 0
+}
+#warOffice .warDesk .risk{background:#ffeacf;color:#853c23;border-color:#e6b184}
+#warOffice .warDesk p.notice{font-weight:700}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>.profile{height:13.35cqh}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>.profile h2{font-size:clamp(21px,3.31cqh,31px)}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>.profile>.troopArt{height:16.3cqh;width:16.3cqh;margin-inline:-.16em}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>.profile>.shipArt{width:19cqh;height:19cqh}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>p{line-height:1.4;margin:.86cqh 0;font-size:var(--fine)}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>h3{margin:1.27cqh 0 .7cqh;font-size:var(--base)}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>.tally{padding:.68cqh 0;margin:.63cqh 0 1.14cqh}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside>.tally b{font-size:var(--base)}
+#warUI #warOffice .warDesk:is(.armyDesk,.vessel)>aside button.mainAction{height:5.52cqh;font-size:var(--base)}
+#warUI #warOffice .armyDesk>aside .vets+button.danger{margin-top:1.35cqh}
+#warUI #warOffice .warDesk:is(.armyDesk,.vessel)>aside button.full{font-size:var(--fine);padding:.74cqh .8em;margin:.36cqh 0}
+#warOffice .warDesk:is(.armyDesk,.vessel)>aside strong{font-size:var(--fine)}
+#warOffice .yard{display:flex;gap:.8cqw}
+#warOffice .yard section{
+  flex:1;min-width:0;display:grid;align-items:center;grid-template-columns:44% 1fr;grid-template-rows:14.5cqh auto;
+  background:linear-gradient(35deg,#092c42ea,#174655c9 80%),url(nujung/hansan.webp) 25% 75%/cover;
+  border:1px solid #184454;box-shadow:inset 0 0 0 2px #dec68a8c;border-radius:5px;padding:0 .62em .6em;overflow:hidden
+}
+#warOffice .yard .shipArt{height:18cqh;width:18cqh;justify-self:center;margin:-1.5cqh 0;filter:drop-shadow(0 3px 3px #011628b5) brightness(1.17)}
+#warOffice .yard small{display:block;color:#ecf3ed;letter-spacing:-.05em;margin-top:.3em}
+#warOffice .yard strong{font:800 var(--sub)/1.2 var(--serif);color:#ffe291}
+#warUI #warOffice .yard button.full{grid-column:1/-1;font-size:var(--fine);padding:.5em .05em;white-space:normal;border:none;gap:.18em}
+#warUI #warOffice .fleetList button{
+  display:grid;grid-template-columns:10% 1.48fr 1fr 1fr 1fr .56fr;height:6cqh;
+  padding:0 .7em 0 0;gap:.46em;align-items:center;text-align:center;font-size:var(--fine);overflow:hidden
+}
+#warOffice .fleetList .shipArt{width:8.5cqh;height:8.5cqh;margin:-1.25cqh 0;justify-self:center}
+#warOffice .fleetList{margin-bottom:1.1cqh;gap:.6cqh}
+#warOffice .emptyFleet{text-align:center;padding:6cqh 3.4em;background:#fff3d8;border:1px dashed #b89860;color:#6d4824;border-radius:5px}
+#warOffice .crewList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.54cqw}
+#warUI #warOffice .crewList button{
+  display:flex;align-items:center;gap:.28em;padding:.3em .38em;text-align:left;height:6.9cqh;overflow:hidden;font-size:var(--fine)
+}
+#warOffice .crewList .troopArt{width:7cqh;height:7cqh;margin:-.55em -.32em}
+#warOffice .crewList small{color:#256152;display:block;font-weight:700}
+#warUI #warOffice .fleetDesk h3 button{font:700 var(--fine) "Malgun Gothic";margin-left:auto;padding:.22em .65em}
+#warOffice .flotilla .yard section{grid-template-rows:9cqh auto}
+#warOffice .flotilla .yard .shipArt{height:13cqh;width:13cqh}
+#warOffice .flotilla .yard small{display:none}
+#warOffice .flotilla>div h3{margin:.84cqh 0 .8cqh}
+#warOffice .flotilla>div h3:first-child{margin-top:0}
+
+/* Selectable topography and field history share the same war room. */
+#warOffice .mapDesk>div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
+#warOffice .campaignMap{
+  height:100%;width:100%;position:relative;isolation:isolate;
+  overflow:hidden;border-radius:6px;border:1px solid #856c38;background:#234b4d;
+}
+#warOffice .campaignMap canvas{position:absolute;inset:0;width:100%;height:100%}
+#warOffice .campaignMap:after{
+  content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px #41250783,inset 0 0 38px #0a202bac;pointer-events:none
+}
+#warUI #warOffice .fortMark{
+  transform:translate(-50%,-50%);position:absolute;display:flex;align-items:center;gap:.46em;
+  font-size:var(--fine);justify-content:center;border:1px solid #ddceaa;padding:.33em .7em;
+  box-shadow:0 3px 4px #2410016b,0 0 0 2px #251e1b75;background:#1b3440fa;color:#fffbee
+}
+#warOffice .fortMark small{font-size:max(12px,.88em);color:#e8dcc2}
+#warUI #warOffice .fortMark:is(.ours,.origin){background:#075149;color:#e9fff8}
+#warUI #warOffice .fortMark:is(.taken,.adjacent){background:#882e1f;color:#fff7ea}
+#warUI #warOffice .fortMark:is(:hover,.chosen){background:#ffdf8d;color:#301e09;text-shadow:none;outline:1px solid #ffeda9;outline-offset:2px;z-index:1}
+#warOffice .fortMark:is(:hover,.chosen) small{color:#6d300d}
+#warOffice .mapSeal{
+  position:absolute;left:2.2%;top:3%;padding:.44em .72em;
+  background:#132f38ec;border:1px solid #e6c576;color:#fff1d4;
+  font:800 var(--sub)/1.48 var(--serif);box-shadow:0 3px 8px #13252342
+}
+#warOffice .mapSeal small{display:block;font:500 var(--fine) "Malgun Gothic";color:#ffe4a5;margin-top:.16em}
+#warOffice .testRoute{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--gap);margin:0;
+  background:#f4e7c9;border:1px solid #bea471;padding:.63cqh 1em;border-radius:4px
+}
+#warOffice .testRoute span{margin-right:auto;color:var(--ink);font-size:var(--base);font-weight:700}
+#warUI #warOffice .testRoute button{min-width:9.9cqw}
+#warOffice .callout{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:12.7cqh;
+  margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--gap);
+  padding:1.18cqh var(--pad);border-bottom:1px solid #a98b59;
+  background:linear-gradient(100deg,#051d2dfc 0%,#142532c2 43%,transparent 93%),url(nujung/haenggung.webp) 50% 50%/cover;
+  color:white;text-shadow:0 1px 3px #0d141b;
+}
+#warOffice .mapDesk.water .callout{background-image:linear-gradient(100deg,#051d2dfc 0%,#142532c2 43%,transparent 93%),url(nujung/hansan.webp)}
+#warOffice .callout b{color:#ffe3a8;font-size:var(--fine)}
+#warOffice .callout h2{margin:.12em 0 .2em;color:#fff0c3;font-size:clamp(22px,3.65cqh,32px)}
+#warOffice .callout small{color:#fff1d7}
+#warOffice .mapDesk .commanders{height:6.65cqh;gap:.42em}
+#warUI #warOffice .mapDesk .commanders button{padding:0 .25em 0 0;gap:.49em;font-size:var(--fine)}
+#warOffice .mapDesk .commanders b{font-size:var(--fine);line-height:1.24}
+#warOffice .mapDesk .commanders small{font-size:max(12px,.92em);line-height:1.15}
+#warOffice .mapDesk .commanders .miniCut{width:39%}
+#warOffice .mapDesk .tally{padding:.65cqh 0;margin:.8cqh 0}
+#warOffice .mapDesk .tally b{font-size:var(--base)}
+#warOffice .mapDesk h3{font-size:var(--base);margin:.7cqh 0}
+#warOffice .mapDesk .formationList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.56em;margin:1cqh 0}
+#warOffice .mapDesk .formationList>span{display:flex;align-items:center;justify-content:center;gap:.2em;height:5.5cqh;background:#f4e8ca;border-radius:4px}
+#warOffice .mapDesk .formationList small{font-size:var(--fine);font-weight:700;color:#3c3f2f}
+#warOffice .mapDesk .formationList .troopArt{width:6.3cqh;height:6.3cqh;margin:-.6cqh -.1cqh}
+#warOffice .mapDesk .formationList p{grid-column:1/-1}
+#warOffice .mapDesk p{font-size:var(--fine);margin:1cqh 0;line-height:1.43}
+#warOffice .warningOrder{padding:.58em .78em;border-left:3px solid #a14723;margin:.9cqh 0;background:#ffddac;color:#7b2f10;font-size:var(--fine)}
+#warOffice .mapDesk .trainer{display:flex;gap:.73em;align-items:center;background:#f4e6c9;border:1px solid #bb975e;border-radius:4px;padding:.38em}
+#warUI #warOffice .trainer button{font:24px/1.4 serif;min-width:1.44em;padding:.13em}
+#warOffice .trainer>.officerFace{height:7cqh;border-radius:4px}
+#warOffice .trainer div{flex:1}
+#warOffice .trainer b{display:block;color:#482c1b;font-size:var(--copy)}
+#warOffice .trainer small{color:var(--teal);font-weight:700}
+#warOffice .mapDesk .lessonPower{margin:.58em 0;color:#814426}
+#warOffice .mapDesk aside:has(.warningOrder) :is(.formationList,p,.tally,h3){margin-top:.52cqh;margin-bottom:.52cqh}
+#warOffice .mapDesk aside .full{margin-bottom:.7cqh}
+@container desk (height < 705px){
+ #warOffice .generalDesk .commanders .miniCut{width:8.25cqh}
+ #warOffice .schoolDesk .testGoal{margin-bottom:.9cqh}
+ #warOffice .schoolDesk .technique{padding:.95cqh 0}
+ #warOffice .schoolDesk .profile{height:18cqh}
+ #warOffice .schoolDesk .technique p{font-size:14px}
+ #warOffice .armyList small{letter-spacing:-.07em;font-size:12.75px}
+ #warOffice .warDesk .profile>.officerFace{height:15cqh;width:15cqh}
+ #warOffice .armyDesk aside .ability{padding:.33em .6em}
+ #warOffice .warDesk:is(.armyDesk,.vessel)>aside>:is(.tally,h3,p,.pair){margin-block:.6cqh}
+ #warUI #warOffice .armyDesk .vets button{font-size:12px}
+ #warOffice .tally small{font-size:13px}
+ #warOffice .armyDesk .tally b{font-size:15px}
+ #warOffice .mapDesk .tally{padding:.3cqh 0}
+ #warOffice .mapDesk .trainer>.officerFace{height:6cqh}
+ #warOffice .formationList{row-gap:.3em}
+ #warOffice .mapDesk p{margin:.68cqh 0}
+ #warOffice .mapDesk .warningOrder{margin:.54cqh 0;padding:.23em .5em}
+ #warOffice .mapDesk .callout{min-height:11.6cqh;padding:.72cqh var(--pad)}
+}
+
+/* The selected battle stays in view while the two lists scroll independently. */
+#warOffice .records>:is(aside,div){display:flex;flex-direction:column;overflow:hidden}
+#warOffice .records .inscription{flex-shrink:0}
+#warOffice .records :is(.logs,.territories){
+ min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#a57e42 #e4cd9d50;
+ overscroll-behavior:contain;padding:2px .4em 2px 2px;margin-inline:0;flex:1
+}
+#warOffice .records .territories{max-height:44cqh;flex-basis:auto}
+#warOffice .campaignScene{
+ padding:1.6cqh 1.26em;background:linear-gradient(100deg,#0a242ffa 0%,#0c2436c4 43%,transparent 98%),url(nujung/haenggung.webp) 50% 53%/cover;
+ border-radius:6px 6px 0 0;border:1px solid #a57e42;color:#fff2d2
+}
+#warOffice .campaignScene.isSea{background-image:linear-gradient(100deg,#06192cf9 0%,#0b253bcf 46%,transparent),url(nujung/hansan.webp)}
+#warOffice .campaignScene :is(span,div){display:flex;align-items:center;gap:.58em;font-size:var(--copy)}
+#warOffice .campaignScene .emblem{width:1.25em;height:1.25em;color:#ffd47e}
+#warUI #warOffice .campaignScene h2{
+ margin:.6cqh 0 .96cqh;font:800 clamp(23px,3.9cqh,32px)/1.32 var(--serif);
+ color:#fff4d8;text-shadow:1px 2px 4px #06152394
+}
+#warOffice .records :is(.won,.lost){color:#fffbe6;border-radius:3px;background:#146257;font-size:var(--fine);line-height:1.63;text-align:center;padding:0 .54em}
+#warOffice .records .lost{background:#9f3824}
+#warOffice #selectedBattle{flex-shrink:0;overflow:hidden;border-radius:6px;box-shadow:0 2px 5px #57260717}
+#warOffice #selectedBattle .tally{margin:0;border-radius:0;background:#f4e3bdab;padding:.94cqh 0}
+#warOffice .spoils{display:flex;flex-wrap:wrap;justify-content:space-between;padding:.8cqh 1em;gap:.5em;font-size:var(--fine);background:#fff9e9;border:1px solid #d6b57e;border-top:0}
+#warOffice .spoils b{color:#734125}
+#warOffice .spoils span{color:var(--teal)}
+#warUI #warOffice .logBattle{
+ width:100%;display:grid;grid-template-columns:12% 10% minmax(0,1fr) 22% auto;gap:.68em;align-items:center;
+ font-size:var(--copy);margin:0 0 .82cqh;padding:1.15cqh .74em;
+ font-weight:600;background:#fff9ea;text-align:left;border-color:#c7a878;white-space:normal
+}
+#warOffice .logBattle small{white-space:nowrap;color:var(--muted)}
+#warOffice .logBattle strong{text-align:right;color:#7d4116}
+#warOffice .logBattle span:last-of-type{text-align:center;font-size:var(--fine)}
+#warUI #warOffice .logBattle[aria-pressed=true]{background:#f5e5b9;border-color:#885525;box-shadow:inset 3px 0 #9a5121,inset 0 0 0 1px #ddb463}
+#warUI #warOffice .visitTown{width:100%;display:flex;justify-content:space-between;font-size:var(--copy);margin:0 0 .8cqh;padding:.52em .89em}
+#warOffice .visitTown b{font-size:var(--base)}
+#warOffice .visitTown span:last-child{color:#126154}
+#warOffice .records aside p.fine{margin:.8cqh 0 0;color:#5a4a35;line-height:1.54}
+#warOffice .records aside>p:last-child{margin-top:0}
+#warOffice .records aside>.inscription{margin-top:1.34cqh}
+#warOffice .records aside>.inscription:first-child{margin-top:0}
+#warOffice .routeStamps{display:flex;gap:var(--gap)}
+#warOffice .routeStamps span{
+ flex:1;display:flex;flex-direction:column;align-items:center;
+ background:#f6ebd7;border:1px dashed #b59c6e;padding:.79cqh .15em;gap:.16em;border-radius:4px
+}
+#warOffice .routeStamps span.held{background:#daeee0;color:#0a5446;border:1px solid #7ca497}
+#warOffice .routeStamps span.held small{color:#25584a}
+#warOffice .firstReport{padding-bottom:2.6cqh}
+#warOffice .firstReport .campaignScene{
+ display:flex;flex-direction:column;justify-content:flex-end;height:33cqh;
+ background-position:50% 46%;border-radius:6px
+}
+#warOffice .firstReport p{padding:.2em 0 .4em}
+#warOffice .firstReport button .emblem{width:1.26em}
+@container desk (height < 670px){
+ #warOffice .records aside p.fine{line-height:1.34}
+ #warOffice .records .campaignScene{padding-block:1.25cqh}
+ #warUI #warOffice .logBattle{font-size:13px}
+ #warUI #warOffice .visitTown {padding:.45em .75em}
+}
+
+/* Reserve vertical space for commands in dense formations. */
+#warOffice .mapDesk .formationList{row-gap:.55cqh}
+#warOffice .mapDesk .formationList>span{height:4.9cqh}
+#warOffice .mapDesk .formationList .troopArt{width:5.85cqh;height:5.85cqh}
+#warOffice .mapDesk aside .ability{padding:.5cqh .72em}
+#warOffice .mapDesk aside .risk{padding:.55cqh .72em}
+#warUI #warOffice .mapDesk .mainAction{height:5.8cqh;font-size:var(--sub)}
+#warOffice .mapDesk .warningOrder{padding-block:.46cqh}
+#warOffice .mapDesk .trainer{padding:.36cqh}
+#warOffice .flotilla.manyCrew .yard section{grid-template-rows:8.4cqh auto;padding-bottom:.6cqh}
+#warOffice .flotilla.manyCrew .fleetList{gap:.45cqh;margin-bottom:0}
+#warUI #warOffice .flotilla.manyCrew .fleetList button{height:5.3cqh}
+#warUI #warOffice .flotilla.manyCrew .crewList button{height:6.4cqh}
+#warOffice .flotilla.manyCrew .crewList{row-gap:.5cqh}
+#warOffice .flotilla.manyCrew .fleetList .shipArt{height:7.3cqh;width:7.3cqh}
+#warOffice .flotilla.manyCrew>div h3:not(:first-child){margin-block:.5cqh}
+#warUI #warOffice .crowded .vets button{min-width:7.6em;padding:.35em .16em}
+#warOffice .armyDesk.crowded .vets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55cqh .39cqw}
+#warOffice .armyDesk.crowded .vets button{letter-spacing:-.034em}
+#warOffice .armyDesk.crowded .vets+.full{margin-top:.65cqh}
+#warOffice .warDesk.armyDesk.crowded>aside>h3{margin:.67cqh 0 .46cqh}
+#warOffice .armyDesk.crowded aside .tally{margin-block:.5cqh;padding:.5cqh 0}
+#warOffice .armyDesk.crowded aside p.fine{display:none}
+#warOffice .warDesk.armyDesk.crowded>aside>.profile{height:11.5cqh}
+#warOffice .warDesk.armyDesk.crowded>aside>.profile>.troopArt{height:14cqh;width:14cqh}
+#warOffice .outfitted .kitNote{margin-top:auto;padding-top:.82cqh}
+#warOffice .schoolDesk .biography{height:20cqh}
+#warOffice .schoolDesk .technique p{font-size:var(--copy)}
+#warOffice .schoolDesk .testGoal p{font-size:var(--copy)}
+#warOffice .schoolDesk .schoolUnits{margin:1cqh 0}
+#warOffice .testGoal{padding-block:1cqh}
+@container desk (height < 695px){
+ #warOffice .outfitted .profile.biography{height:15cqh}
+ #warOffice .schoolDesk .biography{height:17.7cqh}
+ #warOffice .schoolDesk .technique p{line-height:1.36}
+ #warOffice .schoolDesk .testGoal{padding-block:.7cqh}
+ #warOffice .schoolCorps .shipArt{height:13.4cqh;width:13.4cqh}
+ #warOffice .outfitted .kitNote{padding-top:.5cqh}
+ #warOffice .mapDesk .commanders{height:6.33cqh}
+ #warOffice .mapDesk .formationList{margin:.52cqh 0;row-gap:.54cqh}
+ #warOffice .mapDesk .formationList>span{height:4.72cqh}
+ #warOffice .mapDesk .formationList .troopArt{height:5.9cqh;width:5.9cqh}
+ #warOffice .mapDesk .callout{padding:.45cqh var(--pad)}
+ #warOffice .mapDesk .tally{padding:.34cqh 0;margin:.48cqh 0}
+ #warOffice .mapDesk .warningOrder{line-height:1.25}
+ #warUI #warOffice .mapDesk .full{height:4.6cqh}
+ #warOffice .mapDesk h3{margin:.5cqh 0}
+ #warOffice .mapDesk p{margin:.6cqh 0}
+ #warOffice .mapDesk aside{padding-bottom:.87cqh}
+ #warUI #warOffice .crowded .vets button{min-width:7.6em}
+ #warOffice .flotilla .yard .shipArt{height:12.5cqh;width:12.5cqh}
+ #warOffice .warDesk.vessel>aside>h3{margin:.66cqh 0}
+ #warOffice .armyDesk>div .fine{font-size:12.6px}
+}
+@container desk (height < 603px){
+ #warOffice .schoolDesk .biography{height:16.55cqh}
+ #warOffice .schoolCorps .shipArt{height:12.85cqh;width:12.85cqh}
+ #warOffice .schoolDesk .inscription{margin-bottom:.75cqh}
+ #warOffice .outfitted .profile.biography{height:14.8cqh}
+ #warOffice .outfitted .technique{padding-block:.67cqh}
+ #warOffice .outfitted .inscription{margin:.8cqh 0 .5cqh}
+ #warUI #warOffice .outfitted .gearLine button{height:27px}
+ #warOffice .mapDesk aside .warningOrder{margin-block:.37cqh}
+ #warUI #warOffice .crowded .vets button{min-width:7.32em}
+}
+#frontSpecial button .officerFace{width:56px}
+#squads .member .officerFace{width:100%;height:auto;min-width:0;max-width:67px;justify-self:center}
+@container (width < 1350px){#squads.many .member .officerFace{height:34px;width:34px}}
+
+/* The help sheet is shared by the office and the 30 Hz battlefield. */
+#deskManual,#battleModal{
+ position:absolute;inset:0;z-index:5;display:grid;place-items:center;
+ background:radial-gradient(ellipse at center,#06172386,#061723b5 79%);
+ --space:clamp(10px,calc(var(--desk-h)*.018),17px);
+ --point:clamp(15px,calc(var(--desk-h)*.021),18px)
+}
+#battleModal{
+ inset:0 auto auto 0;width:var(--desk-w);height:var(--desk-h);
+ transform-origin:0 0;transform:scale(var(--desk-scale))
+}
+.battlePanel{
+ width:min(39em,90%);max-height:94%;overflow:auto;position:relative;
+ border:2px solid #d6ae67;border-radius:8px;outline:2px solid #0a1d24;
+ box-shadow:0 17px 65px #06141e94,inset 0 0 28px #89632a26;
+ color:#172d39;font-size:var(--point);letter-spacing:-.03em;line-height:1.42;
+ background:linear-gradient(110deg,#fff6e5f2,#fff7e9ed,#f6e9cdde),url(nujung/sanha.webp) 10% 30%/cover #faeed3;
+}
+.battlePanel>header{
+ height:auto;justify-content:flex-start;display:flex;align-items:center;padding:var(--space) 1.28em;border-bottom:2px solid #c19652;gap:.72em;
+ background:url(nujung/silk.svg) 20% 40%/auto 82px,linear-gradient(120deg,#19434a,#102c39 66%,#1c4149)
+}
+.battlePanel.defeat>header{background:url(nujung/silk.svg) 20% 40%/auto 82px,linear-gradient(120deg,#713322,#421d1b 77%,#5f2d1d)}
+.battlePanel>header .emblem{color:#ffd68c;width:1.52em;height:1.52em}
+#warUI .battlePanel h2{
+ font:800 1.61em/1.43 "Noto Serif KR","Noto Serif CJK KR","Batang",serif;
+ color:#fff2d2;margin:0;letter-spacing:-.05em
+}
+#warUI .battlePanel>header small{margin-left:auto;font-size:.96em;color:#f8e5b7}
+.panelBody{display:grid;gap:var(--space);padding:calc(var(--space)*1.24) 1.28em;justify-items:stretch}
+#warUI .battlePanel p{font-size:1em;color:inherit;line-height:1.52;margin:0}
+#warUI .battlePanel p b{color:#922d11}
+#warUI .battlePanel .fieldGoal{border-left:3px solid #bd8748;padding:.55em .8em;background:#e6c78c4a}
+#warUI .battlePanel button{
+ display:inline-flex;align-items:center;gap:.72em;justify-content:center;width:100%;
+ color:#ffedc5;font-size:1.05em;border:1px solid #735121;background:linear-gradient(108deg,#176858,#134249);
+ padding:.46em 1em;text-shadow:none;border-radius:5px;box-shadow:inset 0 0 0 1px #dfc78c9c,0 2px 3px #3f1e0c24
+}
+#warUI .battlePanel button.danger{background:linear-gradient(100deg,#a34629,#79332a)}
+#warUI .battlePanel button:hover{filter:brightness(1.14)}
+#warUI .battlePanel button:focus-visible{outline:2px solid #b77734;outline-offset:2px}
+#warUI .battlePanel kbd{
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+ font:700 .88em/1.55 "Segoe UI","Malgun Gothic",sans-serif;
+ letter-spacing:0;padding:0 .55em;min-width:2em;color:#ffecbb;border-radius:4px;
+ background:#193b43;border:1px solid #c9af78;box-shadow:0 1px 1px #3319041c
+}
+#warUI .exitBattle{width:min(34em,84%)}
+#warUI .exitBattle .pair{margin:.25em 0 0;gap:.82em}
+#warUI .exitBattle p{margin:.13em 0;line-height:1.7}
+#warUI .deskGuide{width:min(45em,90%)}
+.deskGuide dl{margin:0;display:grid;border-block:1px solid #cfae73}
+.deskGuide dl>div{display:grid;grid-template-columns:8.6em 1fr;align-items:center;padding:calc(var(--space)*.285) .76em}
+.deskGuide dl>div:nth-child(even){background:#deb57625}
+.deskGuide dt{margin:0}
+.deskGuide dd{margin:0;line-height:1.28}
+#warUI .report .tally{display:flex;align-items:center;background:#e4c68b44;border:1px solid #dab882;padding:.65em 0;border-radius:4px}
+#warUI .report .tally span{border-color:#cfa1598a}
+#warUI .report .tally b{font-size:1.38em;color:#103e42}
+#warUI .report .tally small{font-size:.93em;color:#664824}
+.merits{display:flex;justify-content:center;gap:.65em;align-items:stretch}
+.merits span{
+ flex:1;max-width:49%;display:flex;flex-direction:column;align-items:center;text-align:center;
+ overflow:hidden;border:1px solid #b28c58;border-radius:5px;padding-bottom:.52em;
+ background:linear-gradient(#fffaf1 60%,#f5e4bd);box-shadow:0 2px 4px #532d121e
+}
+.merits .meritPic{
+ width:100%;height:calc(var(--space)*7.1);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+ background:linear-gradient(#fff2c55c,#57300914),url(nujung/sanha.webp) 84% 67%/cover #f3ddbb;
+ border-bottom:1px solid #c9a677;margin-bottom:.48em
+}
+.merits .meritPic .officerFace{height:105%;transform:translateY(5%)}
+.merits .meritPic .troopArt{height:145%;aspect-ratio:1;width:auto;transform:translateY(11%)}
+.merits .meritPic .shipArt{height:174%;transform:translateY(18%)}
+#warUI .merits b{font-size:1.06em}
+#warUI .merits small{font-size:.92em;color:#725125}
+#warUI .report p.aftercare{margin-top:calc(var(--space)*-.57);font-size:.94em;color:#585039}
+
+/* Officer growth (능력치), equipment (장비) and strategy (전략) sheets. */
+#warOffice .officer .lvMark{position:absolute;right:0;bottom:calc(var(--btn) * .98);z-index:2;text-decoration:none;
+  font:800 var(--fine)/1.5 "Segoe UI","Malgun Gothic";color:#fff5d4;background:#953823;padding:0 .42em;border-radius:5px 0 0 0;letter-spacing:0}
+#warOffice .sheetTabs{display:flex;gap:.4em;margin:.9cqh 0 .2cqh;border-bottom:2px solid #c9a96a}
+#warUI #warOffice .sheetTabs button{flex:1;height:calc(var(--btn) * .86);border-radius:5px 5px 0 0;border-bottom:0;font-size:var(--copy);background:#f3e7cc;color:#5d4426}
+#warUI #warOffice .sheetTabs button.chosen{background:#186258;color:#fff7db;border-color:#135b54}
+#warOffice .sheetTabs b{display:inline-block;min-width:1.3em;margin-left:.3em;border-radius:9px;background:#c2412a;color:#fff;font-size:var(--fine);line-height:1.35}
+#warOffice .levelBar{display:flex;align-items:center;gap:.7em;margin:.8cqh 0 .5cqh}
+#warOffice .levelBar>b{font:900 var(--sub)/1.1 var(--serif,inherit);color:#7d2f1b;white-space:nowrap}
+#warOffice .levelBar>b small{font-size:var(--fine);color:#8a6a45}
+#warOffice .expTrack{flex:1;height:1.05em;background:#3a2a1c;border-radius:9px;overflow:hidden;box-shadow:inset 0 1px 2px #000a}
+#warOffice .expTrack i{display:block;height:100%;background:linear-gradient(90deg,#e2a540,#ffe08a);border-radius:9px}
+#warOffice .levelBar>small{white-space:nowrap;font-variant-numeric:tabular-nums}
+#warOffice .traits{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em}
+#warOffice .trait{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.1em .3em;background:#fffaf0;border:1px solid #d2b98a;border-radius:4px;padding:.3em .3em .3em .5em;min-width:0}
+#warOffice .trait>b{grid-column:1/-1;font-size:var(--fine);line-height:1.2;color:#6a5332}
+#warOffice .trait>strong{font:800 var(--sub)/1 "Segoe UI","Malgun Gothic";color:#123f42;font-variant-numeric:tabular-nums;white-space:nowrap}
+#warOffice .trait>strong small{font-size:.6em;color:#b4561f;margin-left:.15em}
+#warUI #warOffice .trait button{width:calc(var(--btn) * .72);height:calc(var(--btn) * .72);padding:0;flex-shrink:0}
+#warUI #warOffice .trait button.raise{background:#186258;color:#fff7db;border-color:#135b54}
+#warUI #warOffice .trait button.unavailable{opacity:.42}
+#warOffice .trait button .emblem{width:60%;height:60%}
+#warOffice :is(.sheet-gear,.sheet-plan) .technique{display:none}
+#warOffice .sheet-stats .tally{margin:.7cqh 0;padding:.55cqh 0}
+#warOffice .sheet-stats .tally b{font-size:var(--base)}
+#warOffice .growthActions{margin-top:auto}
+#warUI #warOffice .growthActions button{height:var(--btn);font-size:var(--fine);gap:.3em}
+#warOffice .growthActions small{color:#2e7a61;font-weight:800}
+#warOffice .sheet-gear .escortSample{margin-top:.9cqh}
+#warOffice .sheet-gear .kitBag{margin-top:.9cqh}
+#warOffice .orders,#warOffice .cues{display:flex;gap:.4em;margin-top:.9cqh}
+#warUI #warOffice :is(.orders,.cues) button{flex:1;height:calc(var(--btn) * .9);font-size:var(--fine);padding:0 .2em}
+#warUI #warOffice :is(.orders,.cues,.corpsRow,.battleMode) button.chosen{background:#186258;color:#fff7db;border-color:#135b54}
+#warOffice p.planNote{font-size:var(--fine);margin:.6cqh 0 0;color:#4d4436}
+#warOffice p.planNote b{color:#8a2f1b}
+#warOffice .sheet-plan .inscription{margin:1cqh 0 .2cqh}
+#warOffice .corpsRow{display:flex;gap:.35em;margin-top:.6cqh}
+#warUI #warOffice .corpsRow button{flex:1;min-width:0;height:auto;padding:.1em .1em .25em;display:flex;flex-direction:column;align-items:center;font-size:var(--fine);line-height:1.2}
+#warOffice .corpsRow .troopArt{width:min(7.2cqh,4.6cqw);height:min(7.2cqh,4.6cqw);margin:-.6cqh 0 -.8cqh}
+#warOffice .corpsRow small{display:block;font-size:max(11px,calc(var(--fine) * .85));color:inherit;opacity:.85}
+#warOffice .launch{display:flex;align-items:stretch;gap:.5em}
+#warOffice .launch .battleMode{display:flex;flex-shrink:0}
+#warUI #warOffice .launch .battleMode button{width:3.6em;height:auto;padding:0;font-size:var(--copy);border-radius:0}
+#warUI #warOffice .launch .battleMode button:first-child{border-radius:5px 0 0 5px}
+#warUI #warOffice .launch .battleMode button:last-child{border-radius:0 5px 5px 0;margin-left:-1px}
+#warUI #warOffice .launch>button{flex:1;width:auto;min-width:0}
+.growthReport{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em .9em;margin:.5em 0}
+.growthReport>span{display:flex;align-items:center;gap:.4em;background:#fff6dc;border:1px solid #d8b878;border-radius:5px;padding:.2em .6em .2em .2em}
+.growthReport .officerFace{display:block;width:2.4em;height:2.4em;border-radius:4px}
+#warUI .growthReport b{font-size:1em}
+#warUI .growthReport small{font-size:.9em;color:#5c4a2b}
+#warUI .growthReport em{font-style:normal;color:#b4401f;font-weight:800}
+#warOffice .officer em.recruitMark{background:#8f3a1b;color:#fff1d6}
+#warUI .report p.campaignLine{margin-top:0;color:#4d3f22}
+#warUI .report p.campaignLine b{color:#b4401f}
+
+/* 토벌 방 (건-24) and 무기 보급 (영-15). Monster cells come from the 5 × 22 field atlas (column 1, first idle row). */
+#warOffice .bountyDesk>div{display:flex;flex-direction:column}
+#warOffice .bountyDesk>div>*{flex-shrink:0}
+#warOffice .bountyBoard{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+#warUI #warOffice button.bountyCard{
+  display:grid;grid-template-columns:10.5cqh minmax(0,1fr);justify-content:stretch;align-items:center;text-align:left;
+  height:10.6cqh;padding:0 .7em 0 0;gap:.65em;position:relative;overflow:hidden;
+  background:linear-gradient(98deg,#d9c595 0%,#f4e5c2 24%,#fff8e7 80%)
+}
+#warUI #warOffice button.bountyCard.chosen{
+  color:var(--ink);text-shadow:none;border-color:#8f5a1f;
+  background:linear-gradient(98deg,#e2b763 0%,#f6dca1 30%,#fff1cc 85%);box-shadow:inset 0 0 0 2px #c98d34,0 3px 6px #3f210130
+}
+#warOffice .beast{display:block;aspect-ratio:1;background-size:500% 2200%;background-position:25% 0;background-repeat:no-repeat;pointer-events:none;filter:drop-shadow(1px 3px 2px #2a180833)}
+#warOffice .bountyCard .beast{height:12cqh;margin:-.4cqh 0 -1.4cqh -.3cqh}
+#warOffice .bountyCard b{display:block;font:900 var(--base)/1.3 var(--serif)}
+#warOffice .bountyCard small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.04em;line-height:1.3}
+#warOffice .bountyCard small:last-child{color:#7c4318;font-weight:700}
+#warOffice .odds{
+  position:absolute;right:0;top:0;font-style:normal;font-size:var(--fine);font-weight:800;line-height:1.6;
+  padding:0 .55em;border-radius:0 0 0 6px;color:#fffbea;text-shadow:none;white-space:nowrap
+}
+#warOffice .odds.s0{background:#22704d}
+#warOffice .odds.s1{background:#7d6a14}
+#warOffice .odds.s2{background:#b0561d}
+#warOffice .odds.s3{background:#952a1c}
+#warOffice .beacon{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:1em;border:1px solid var(--edge);border-radius:5px;background:#fff5df;overflow:hidden}
+#warOffice .beacon .smoke{display:flex;align-items:flex-end;gap:.6em;height:8.6cqh;padding:0 1em .9cqh;background:linear-gradient(#20333d,#3b5157 72%,#6b5a3c)}
+#warOffice .smoke i{display:block;width:.6em;height:1.1cqh;position:relative;background:#6d4429;border-radius:2px 2px 0 0}
+#warOffice .smoke i:before{content:"";position:absolute;left:50%;bottom:100%;width:.34em;height:0;translate:-50% 0;border-radius:3px;background:linear-gradient(#e6ebe300,#eef0e4d9)}
+#warOffice .smoke i.lit{background:#f08a2c;box-shadow:0 0 6px #ffb347}
+#warOffice .smoke i.lit:before{height:6.2cqh}
+#warOffice .beacon>div:last-child{align-self:center;padding:.4cqh 1em .4cqh 0;min-width:0}
+#warOffice .beacon b{display:block;font:900 var(--base)/1.3 var(--serif);color:#7a2e1c}
+#warOffice .gauge{display:block;height:.62em;margin:.45cqh 0;border-radius:3px;background:#e2d2ac;overflow:hidden;box-shadow:inset 0 1px 2px #5a3a1430}
+#warOffice .gauge i{display:block;height:100%;background:linear-gradient(90deg,#c0582b,#f2a43c)}
+#warOffice .beacon small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#warOffice .supplyRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+#warUI #warOffice .supplyRow button{justify-content:flex-start;text-align:left;padding:.25em .55em;gap:.35em}
+#warOffice .supplyRow small{display:block;white-space:nowrap;line-height:1.25}
+#warOffice .pips{display:flex;gap:var(--gap);margin-top:var(--gap)}
+#warOffice .pips span{flex:1;display:flex;align-items:baseline;gap:.5em;padding:.2em .6em;border:1px dashed #b99d6b;border-radius:4px;color:#6b5a40;white-space:nowrap;overflow:hidden;min-width:0}
+#warOffice .pips span.done{border-style:solid;background:#e4eddc;border-color:#9fbf98}
+#warOffice .pips b{font-size:var(--fine);color:#7a4a1d}
+#warOffice .pips .done b{color:#185c45}
+#warOffice .bountyDesk>div>p.fine{margin:.7cqh 0 0}
+#warOffice .bountyDesk>aside{display:flex;flex-direction:column}
+#warOffice .bountyDesk>aside>*{flex-shrink:0}
+#warOffice .bountyHead .beast.big{height:17cqh;margin:-1cqh -.3em -1.6cqh -.4em}
+#warOffice .bountyDesk>aside>.tally{margin:.4cqh 0 .6cqh}
+#warOffice .bountyDesk>aside>h3{margin:1cqh 0 .7cqh;font-size:var(--base)}
+#warOffice .hunters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em}
+#warUI #warOffice .hunters button{justify-content:flex-start;text-align:left;padding:0 .5em 0 0;gap:.5em;height:5.6cqh;overflow:hidden;background:#fff9e9}
+#warOffice .hunters .miniCut{display:block;position:relative;overflow:hidden;height:100%;width:5.6cqh;flex-shrink:0;background:url(nujung/sanha.webp) 72%/auto 102%;border-right:1px solid #c9ad72}
+#warOffice .hunters b{display:block;font-size:var(--copy);line-height:1.2}
+#warOffice .hunters small{display:block;white-space:nowrap;line-height:1.2}
+#warUI #warOffice .hunters button.chosen{color:#ffefc6;background:linear-gradient(125deg,#166e64,#114e4e 65%,#164347)}
+#warUI #warOffice .hunters button.chosen small{color:#ffe7b2}
+#warOffice .ibang{margin:var(--gap) 0 0;padding:.55em .9em .5em;border:1px solid #b8863f;border-radius:6px;background:#fff6df}
+#warOffice .ibang>b{font:900 var(--base)/1.3 var(--serif);color:var(--rust);margin-right:.55em}
+#warOffice .ibang .odds{position:static;display:inline-block;border-radius:4px;font-size:var(--copy)}
+#warOffice .ibang p{margin:.3em 0 .1em;font-weight:700;color:#2b3a36}
+#warOffice .ibang small{display:block}
+#warOffice .bountyDesk>aside>p.fine{margin:.7cqh 0}
+#warOffice .bountyDesk>aside>button:last-child{margin-top:auto}

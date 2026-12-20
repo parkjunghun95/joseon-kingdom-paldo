@@ -1,0 +1,40 @@
+.panel.paldo{width:1154px;max-height:none;overflow:hidden;background:#cdddf3;border-color:#8da8ce;box-shadow:0 8px 22px #0006}
+.paldo .pad{display:flex;gap:7px;padding:6px;line-height:1.2}
+.atlasframe{position:relative;width:884px;height:712px;border:2px inset #a9bcd6}
+.paldo #map{display:block;width:880px;height:708px;touch-action:none}
+.mapTitle{position:absolute;pointer-events:none;left:24px;top:25px;color:#42290f;letter-spacing:4px;background:linear-gradient(90deg,#dbad64,#f8de9a 15%,#fff1be 67%,#e8c47f);padding:10px 16px 9px 20px;font:bold 23px Batang,serif;text-align:center;border:2px double #93622b;outline:1px solid #ffda90;box-shadow:0 3px 4px #19345277}
+.mapTitle:after,.mapTitle:before{content:"";position:absolute;left:-5px;top:-5px;bottom:-5px;width:8px;background:linear-gradient(90deg,#284733,#5b9350,#26492b);border:1px solid #e3bb5c}
+.mapTitle:after{left:auto;right:-5px}
+.mapTitle small{display:block;font:bold 13px Gulim,sans-serif;margin-top:4px}
+.mapTools{position:absolute;bottom:15px;left:16px;display:flex;gap:4px}
+.mapTools button{padding:3px 9px;height:31px;font-weight:bold}
+.paldo aside{display:flex;flex-direction:column;gap:5px;width:247px;height:712px;padding:4px;border:1px solid #8396bd;background:#f1f6ff}
+.paldoList{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex:1}
+.paldoList button{position:relative;font:bold 14px 'Malgun Gothic',sans-serif;letter-spacing:-.7px;padding:1px 1px 2px 8px;color:#1d334a;white-space:nowrap;min-width:0;border:1px solid #91adcf;background:linear-gradient(#fff,#d7e7fc)}
+.paldoList button i{position:absolute;top:42%;left:5px;width:6px;height:6px;background:#afbdd1;border:1px solid #748d9f;border-radius:6px}
+.paldoList button.seen i{background:#29b779;border-color:#0a8055}
+.paldoList button.here,.paldoList button.selected{color:#512a17;border-color:#b07f33;background:linear-gradient(#fff9dd,#ffc982)}
+.paldoList button.here i{background:#ff533e;border-color:#8d1e1c}
+.paldoList button .goal{margin-left:4px;padding:0 4px;border-radius:3px;background:#b8402a;color:#fff;font-size:11px;letter-spacing:0}
+.paldo #region{display:grid;grid-template-columns:82px auto;align-items:center;background:linear-gradient(155deg,#203866,#14536b);color:white;border:1px solid #3a5585}
+.paldo #region img{width:82px;height:77px;object-fit:contain}
+.paldo #region strong{display:block;color:#ffdc90;font:bold 19px 'Malgun Gothic',sans-serif}
+.paldo #region small{font:13px 'Malgun Gothic',sans-serif}
+.paldo aside p{margin:0;padding:7px 0 6px;text-align:center;line-height:1.5;font-size:13px;font-weight:bold;color:#44536e}
+.paldo #region p{grid-column:1 / 3;background:#0003;color:white;padding:5px 1px}
+.atlasframe.magnified .mapTitle{display:none}
+
+#townAtlas{background:linear-gradient(#146978,#18424a);color:#fff6d4;border:1px solid #e0c08a;text-shadow:0 1px #103d42;padding:3px 14px}
+#townAtlas:is(:hover,[aria-pressed=true]){color:#552b0c;background:linear-gradient(#ffefbd,#f2b75c);text-shadow:none;border-color:#996324}
+.marketMode .paldoList{grid-template-columns:1fr;grid-template-rows:repeat(9,1fr);gap:4px}
+.marketMode .paldoList button{display:grid;grid-template-columns:1fr 1fr;align-items:center;text-align:left;padding:4px 9px;line-height:1.15;letter-spacing:0}
+.marketMode .paldoList button span{font-weight:normal;font-size:12px}
+.marketMode .paldoList button strong{font-size:15px;margin-right:3px}
+.marketMode .paldoList b,.marketMode .paldoList small:last-child{text-align:right}
+.marketMode .paldoList b{color:#87420d;font-size:14px}
+.marketMode .paldoList small{font-size:12px;font-weight:bold;color:#375068}
+.marketMode .paldoList small.urgent{color:#ae3223}
+.marketMode .paldoList button.selected{background:linear-gradient(#fffbe9,#ffd996)}
+.marketMode #region strong{font-size:20px}
+.marketMode aside p strong{color:#7d4117;font-size:15px}
+.marketMode #region img{width:86px;height:76px;object-fit:contain}

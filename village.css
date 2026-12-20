@@ -1,0 +1,48 @@
+#daily button[data-a=build]{background:linear-gradient(#418e8a,#275462);border-color:#abf0d6;text-shadow:1px 1px #153342}
+#townUI{position:absolute;inset:0;font:15px/1.5 "Malgun Gothic",sans-serif;pointer-events:none;color:#ffefd5;text-shadow:0 1px #111b26;background:radial-gradient(ellipse 72% 78% at 39% 54%,transparent 50%,#101e2b59)}
+#townUI button{font:bold 14px "Malgun Gothic";border:1px solid #70898e;background:linear-gradient(#475e6b,#28404c);border-radius:4px;color:#fcf5db;box-shadow:inset 0 1px #fff2,0 1px 3px #09172877;text-shadow:1px 1px #162937;padding:6px 8px}
+#townUI button:hover,#townUI .picked,#townUI .picked:hover{border-color:#ffd887;box-shadow:inset 0 0 0 1px #e9ab60;background:linear-gradient(#9a6237,#5d3826);color:white}
+#planner,#ledger,#vfoot{border:1px solid #e1c185;outline:2px solid #152633;border-radius:5px;box-shadow:0 5px 16px #0006,inset 0 0 0 3px #242e33,inset 0 0 0 4px #ddbc7959;background:linear-gradient(115deg,#233c45fa,#192437fd)}
+#planner{pointer-events:auto;position:absolute;right:12px;top:13px;bottom:13px;width:298px;padding:16px;display:flex;flex-flow:column;gap:13px;overflow:auto;scrollbar-width:thin;scrollbar-color:#8d8e6c #1b3142}
+#vhead>div:first-child,#townUI h3,#vnav,.choice{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#vhead strong{font:bold 25px Batang,serif;color:#ffdd94;letter-spacing:2px}
+#vhead span{font-weight:bold;color:#e9bf7e;margin-right:auto;margin-left:5px}
+#vhead small{font-size:13px;color:#f8f3d7}
+#townUI p{font-size:14px;color:#e5ebee;margin:6px 0 0;word-break:keep-all}
+#vhead p{font-size:13px}
+.vbar{height:9px;background:#101e2b;border:1px solid #6c7974;margin-top:6px;border-radius:6px;padding:1px}
+.vbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(#fcdb88,#ef9739);transition:width .2s}
+#plots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#plots button{position:relative;padding:2px 0 5px;overflow:hidden;background:radial-gradient(ellipse at center 28%,#7f9668,#405c58 60%,#223849 90%);border-color:#869583}
+#plots button:hover,#plots button.picked{background:radial-gradient(ellipse at center 30%,#d9b77a,#95532f 64%,#643820);border-color:#ffdb90}
+#plots img{height:88px;width:100%;object-fit:contain;display:block;margin:-5px 0 -10px;filter:drop-shadow(0 3px 2px #101e2855)}
+#plots i{position:absolute;left:5px;top:4px;font:12px Arial;color:#fff2d488;border:1px solid #fff4;width:17px;line-height:16px;border-radius:3px}
+#plots span{display:block;position:relative}
+#plots small{display:block;font-size:12px;color:#ffdf9a;font-weight:normal;line-height:18px}
+#plots .low small,#townUI .danger{color:#ffb7a5}
+#townUI h3{font:bold 16px "Malgun Gothic";color:#ffda8d;margin:0 0 5px}
+#townUI h3 span{font-size:13px;color:#99e9d5}
+#details,#petition{padding-top:10px;border-top:1px solid #efcf873f}
+#details .income{font-size:13px;color:#b2e8ce;padding-top:4px}
+#petition{margin-top:auto}
+#petition b{font-size:14px}
+#petition p{margin:1px 0}
+#petition small{color:#d5bf91;font-size:13px}
+.choice,#townUI .wide{margin-top:7px;width:100%}
+#townUI .choice button,#vnav button{flex:1;white-space:nowrap;font-size:13px;padding:6px 2px}
+#townUI .wide{font-size:13px}
+#vnav button:last-child{background:linear-gradient(#c59550,#845325);border-color:#e4c486;min-width:86px}
+#ledger,#vfoot{position:absolute;left:15px;right:326px;padding:10px 18px;display:flex;align-items:center;gap:8px}
+#ledger{top:14px;justify-content:space-between;font-size:15px}
+#ledger strong,#ledger b{color:#ffde98}
+#ledger img{width:29px;height:29px;margin-right:4px}
+#ledger span{white-space:nowrap}
+#vfoot{bottom:14px;margin:auto;max-width:761px;padding:10px 12px 10px 18px}
+#vmsg{flex:1;color:#fff0c6}
+#vfoot button{padding:4px 10px;min-width:34px}
+#planner:has(.choice){gap:9px}
+
+#planner:has([data-v=provisions]),#planner:has([data-v=fort]){gap:8px;padding:13px}
+#planner:has(.choice) #plots img,#planner:has([data-v=provisions]) #plots img{height:78px}
+#planner:has(.choice) #details p{font-size:13px}
+#planner:has(.choice) #petition p{font-size:13px}

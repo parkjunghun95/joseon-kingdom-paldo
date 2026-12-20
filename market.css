@@ -1,0 +1,231 @@
+/* Suwon. One drawer handles construction, trade and migration. */
+#townUI [hidden]{display:none!important}
+#townUI{background:radial-gradient(ellipse 74% 84% at 39% 50%,transparent 54%,#12213377)}
+#planner,#planner:has(.choice),#planner:has([data-v=provisions]){gap:9px;padding:13px 14px}
+#planner{background:linear-gradient(166deg,#294958 0%,#132737 44%,#1b3540 100%);box-shadow:0 8px 18px #1118,inset 0 0 0 3px #132732,inset 0 0 0 4px #c8a96794}
+#vhead strong{font-size:24px}
+#vhead p{margin-top:4px}
+#vtabs{display:flex;border:1px solid #927349;border-radius:4px;padding:2px;background:#111d26;gap:2px}
+#vtabs button{flex:1;font-size:14px;padding:5px 1px;border-color:transparent;background:transparent}
+#vtabs .picked,#vtabs button:hover{background:linear-gradient(#ffedba,#d9ac60);color:#3a2517;border-color:#ffda92;text-shadow:0 1px #ffead7}
+/* A shop with a rank ready or points left: a small dot on the 건설 tab. */
+#vtabs button.mark{position:relative}
+#vtabs button.mark::after{content:'';position:absolute;right:4px;top:3px;width:7px;height:7px;border-radius:50%;background:#ffd659;box-shadow:0 0 0 1px #8a5313}
+#plots{grid-template-columns:repeat(3,1fr);gap:5px}
+#plots button{padding:0 0 3px;height:86px;background:radial-gradient(ellipse at center 28%,#71815c,#3a5850 55%,#1c333e 84%)}
+#plots img,#planner:has(.choice) #plots img,#planner:has([data-v=provisions]) #plots img,#planner:has([data-v=fort]) #plots img{height:63px;margin:-4px 0 -7px}
+#plots b{font-size:13px;line-height:14px}
+#plots small{font-size:11px;font-family:"Malgun Gothic",sans-serif;letter-spacing:-.07em;line-height:16px}
+#plots i{left:2px;top:2px;color:#f9f2da;background:#122a34a8}
+#vclock{position:absolute;top:74px;left:15px;border:1px solid #f0cf8c;border-radius:4px;display:flex;align-items:center;gap:7px;padding:5px 7px;background:#132b35f2;box-shadow:0 2px 4px #0012,0 0 0 2px #111c20;pointer-events:auto;color:white;font-size:14px}
+#vclock>b,#vclock span b{color:#ffdf93}
+#vclock span{border-left:1px solid #faffdd40;padding:0 5px 0 10px}
+#vclock button{min-width:36px;padding:5px;font-size:13px}
+#vclock button:first-of-type{color:#ffda92;min-width:49px}
+#vnav{margin-top:auto}
+#vnav button{min-height:34px}
+#details,#petition{padding-top:9px}
+#planner:has(.shelves) #plots button{height:62px}
+#planner:has(.shelves) #plots img{height:41px;margin:-5px 0 -9px}
+#townUI #details p,#townUI #petition p{font-size:13px;line-height:1.5;word-break:keep-all}
+#townUI h4{font-size:14px;margin:13px 0 6px;color:#ffe5ad}
+#townUI h3{font-size:16px;margin-bottom:5px}
+#townUI h3 span{font-weight:400;font-size:13px}
+#townUI h3 span#vphase{font-size:12px;text-align:right}
+#townUI .amount{border-bottom:1px dotted #ffffff33;display:flex;justify-content:space-between;padding:3px 0;gap:6px}
+.amount strong{color:#ffde93}
+#details .displaySummary,#details .priceCtrl{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:5px}
+#details .displaySummary{margin:6px 0;color:#d3e1e6}
+.displaySummary b{color:#fff0bb}
+#details .priceCtrl{margin-top:6px}
+#details .priceCtrl span{flex:1}
+#details .priceCtrl button{width:57px;padding:4px 2px;font-size:13px}
+.shelves>div{display:flex;align-items:center;gap:3px;font-size:13px;background:#0c1f2bba;border-bottom:1px solid #59717e77;padding:2px 3px}
+.shelves span{flex:auto}
+.shelves b{color:#ffe490}
+.shelves small{color:#93d3c7;font-size:12px}
+#details .shelves button{font-size:12px;padding:3px 6px}
+#details .shelves button.low{color:#a4aeac}
+.shelves img.icon{width:23px;height:23px}
+#details .marketHint{color:#b3d9db!important;font-size:12px!important}
+#details .choice button,#details button.wide{padding:5px 2px;font-size:13px}
+#details .choice button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+#details .turnover{margin-top:8px;border-radius:3px;background:linear-gradient(100deg,#0d1e2c,#143034);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #ceae6b6b}
+.turnover span{font-size:13px;color:#b9d5d8}
+.turnover b{font-size:21px;color:#ffdf89}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:8px 0;font-size:12px;color:#bcd3d7}
+.meters div+div{border-left:1px solid #ffffff2b}
+.meters b{font-size:18px;color:#ffecb2;display:block;line-height:23px}
+#townUI .journal p{font-size:12px;display:flex;gap:6px;align-items:center;border-bottom:1px dotted #e0e4f02b;margin:0;padding:6px 0}
+#townUI .journal b{color:#9ad3cd;min-width:36px;font-size:12px}
+#townUI .journal{max-height:466px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9d895b #193644;margin-top:8px}
+.lost{display:flex;align-items:center;gap:8px;font-size:13px;height:23px}
+.lost span{min-width:45px}
+.lost div{background:#06151d;border-radius:2px;flex:1;height:6px;overflow:hidden}
+.lost i{display:block;background:#e9af5d;height:100%}
+.lost b{min-width:35px;text-align:right;color:#ffe7b8}
+#townUI button.visitorLine,#townUI .businessList button{display:flex;width:100%;align-items:center;gap:5px;text-align:left;padding:4px 7px;margin:4px 0;font-weight:400;font-size:13px}
+#townUI button.visitorLine>span:last-child,#townUI .businessList span{color:#ffe096;margin-left:auto}
+.businessList{margin:10px 0 17px}
+.guestHead,.petitionCard{display:flex;align-items:center;gap:4px;font-size:14px;color:#ffefd1;margin-bottom:10px}
+.guestHead strong{color:#ffdc95;font-size:19px}
+.avatar{background-size:cover;background-position:center;width:52px;height:52px;display:block;background-color:#11243099;border-radius:3px}
+.visitorLine .avatar{width:34px;height:36px;background-size:cover;background-position:center}
+#townUI .petitionCard{gap:4px;padding:5px 0;border-top:1px solid #ecf6ff33;font-size:12px;margin-bottom:1px}
+#townUI .petitionCard span:nth-of-type(2){flex:1}
+#townUI .petitionCard button{font-size:12px;padding:6px 5px}
+#townUI .petitionCard .avatar{width:43px;height:45px;background-size:cover}
+#townUI #vfoot{gap:9px}#townUI #vmsg{font-size:14px}
+#planner:has(.shelves){gap:6px}
+#planner:has(.shelves) #petition b,#planner:has(.shelves) #petition p,#planner:has(.shelves) #petition small{font-size:12px}
+#townUI #ledger{padding:9px 14px}
+#townUI #ledger img{width:27px;height:27px}
+
+#planner .access{margin:6px 0;background:#101f27;color:#def1ee;padding:7px 10px;font-size:13px;border:1px solid #527b7e;line-height:1.64}
+#planner .access b{font-size:15px;color:#ffdb7e}
+#planner .access span{font-size:12px;color:#b3cfc7}
+#planner .access div:last-child:not(:nth-child(2)){border-top:1px solid #50675c;margin-top:4px;padding-top:3px}
+
+#planner #plots button{height:67px}
+#townUI #planner #plots img{height:44px;margin:-4px 0 -6px}
+#townUI #planner:has(.shelves) #plots img{height:40px;margin:-4px 0 -8px}
+#townUI #planner:has(.shelves) #plots button{height:59px}
+/* Placing: the shelf keeps this tab's buildings, smaller, and yields its tab rows to the preview below. */
+#townUI #planner:has(.landKey){gap:5px;padding:10px 14px}
+#townUI #planner:has(.landKey) #plots img{height:40px;margin:-4px 0 -8px}
+#townUI #planner:has(.landKey) #plots button{height:59px}
+#townUI #planner:has(.landKey) #plots .plotTabs{display:none}
+#townUI #planner .ribbon{display:flex;align-items:center;gap:4px;min-height:54px;background:#122731;border:1px solid #284852;border-radius:3px;padding:4px 4px 3px 0;margin-top:3px;font-size:12px;color:#bed2d7;line-height:1.44;word-break:keep-all}
+#townUI #planner .ribbon img{width:52px;height:52px;filter:grayscale(1);opacity:.46}
+#townUI #planner .ribbon.won{border-color:#897946;background:#273f3d;color:#edfbe6}
+#townUI #planner .ribbon.won b{color:#ffdd96}
+#townUI #planner .ribbon.won img{filter:none;opacity:1}
+#townUI #planner .combo{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#273f3d;border:1px solid #897946;border-radius:3px;padding:4px 8px;margin-top:3px;font-size:12px;color:#d6e4df;line-height:1.44;word-break:keep-all}
+#townUI #planner .combo b{display:block;color:#ffdd96}
+#townUI #planner .combo small{color:#b4c8c5}
+#townUI #planner .combo strong{color:#93ecce;font-size:13px;white-space:nowrap}
+#townUI #planner .combo.hidden{background:#122731;border-color:#284852}
+#townUI #planner .combo.hidden b{color:#7d9499}
+#townUI #planner .combo.bad{background:#3a1f20;border-color:#8c3e36}
+#townUI #planner .combo.bad b,#townUI #planner .combo.bad strong{color:#ff8f80}
+#townUI #planner .combo.hidden.bad{background:#26191b}
+#townUI #planner .combo .clue{display:block;color:#ffe08a;font-style:normal;font-size:12px}
+#planner .invite{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#planner .invite small{color:#ffe9bc}
+#townUI #details p:empty{display:none}
+
+#planner #details .shelves button{padding:3px 5px}
+#planner #details .shelves button[data-v^="bulk"]{color:#ffdc88}
+#planner:has(:not(#plots[hidden])) #vnav{flex-shrink:0}
+#townUI #planner{overflow:hidden}
+#townUI #planner #details{overflow:auto;scrollbar-color:#a79361 #1e3843;scrollbar-width:thin;overscroll-behavior:contain;min-height:0;flex-shrink:1}
+#townUI #planner #vtabs,#townUI #planner #plots,#townUI #planner #vhead,#townUI #planner #petition,#townUI #planner #vnav{flex-shrink:0}
+#townUI #planner:has(.shelves) #details{padding-top:6px}
+/* A selected building's 이전 · 철거 row and a plan's 배치 취소 stay in sight at the panel's foot while the rest scrolls; the head's figure keeps clear of the scrollbar. */
+#townUI #planner #details .choice.actions{position:sticky;bottom:0;z-index:1;padding:5px 0 3px;background:#17303c;box-shadow:0 -7px 7px -3px #17303c}
+#townUI #planner:has(.landKey) #details{display:flex;flex-direction:column;overflow:hidden;padding-top:5px}
+#townUI #planner #details .planBody{overflow:auto;scrollbar-color:#a79361 #1e3843;scrollbar-width:thin;overscroll-behavior:contain;min-height:0;flex:1}
+#townUI #planner:has(.landKey) #details h3{margin-bottom:3px}
+#townUI #planner:has(.landKey) #details p{margin-top:3px}
+#townUI #planner:has(.landKey) #details .blend{margin:4px 0;padding:6px 9px}
+#townUI #planner:has(.landKey) #details .blend p{margin:3px 0}
+#townUI #planner:has(.landKey) #details .access{margin:4px 0;padding:5px 9px;line-height:1.48}
+#townUI #planner:has(.landKey) #details :is(.choice,.wide){margin-top:4px}
+#townUI #planner:has(.landKey) #details [data-v=cancel]{flex-shrink:0}
+#townUI #planner #details h3{padding-right:4px}
+#townUI #details .ribbon{line-height:1.3;font-size:12px;min-height:46px}
+#townUI .ribbon img{object-fit:contain}
+#townUI #details .ribbon img{width:46px;height:46px}
+#townUI #details .ribbon.won{min-height:40px}
+#townUI #details .ribbon.won img{height:39px}
+
+#planner #petition.compact h3,#planner #petition.compact b,#planner #petition.compact p{display:none}
+#planner #petition.compact{padding-top:0;margin-top:0;border:0}
+#planner #petition.compact button{margin:0}
+#townUI #planner:has(.ribbon) #details .ribbon{display:flex;line-height:1.25;min-height:36px}
+#townUI #planner:has(.ribbon) #details .ribbon img{height:35px;width:35px}
+#townUI #planner:has(.ribbon) #details .amount{margin-top:2px}
+#townUI #planner:has(.ribbon) #details h3{margin-top:7px;margin-bottom:3px}
+#townUI #planner:has(.ribbon) #details .wide{margin-top:5px}
+
+#townUI .supplyOpts{display:flex;flex-wrap:wrap;gap:4px}
+#townUI .supplyOpts button{font-size:12px;padding:4px 8px}
+#townUI .supplyRoute{border-top:1px solid #ffffdd27;margin-top:9px}
+#townUI #vclock button[data-v=hold]{font-size:13px;color:#ffedc0;padding:5px 9px}
+#townUI #vclock button[data-v=hold].picked{background:linear-gradient(#af5625,#78310e);color:#fffbd5}
+
+#planner #vtabs button{white-space:nowrap}
+#planner .vProject{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0;border:1px solid #887456;background:linear-gradient(130deg,#304953,#102c33);color:#ffebc2;border-radius:4px}
+#planner .vProject img{width:115px;height:100px;object-fit:contain}
+#planner #details .worksCost{color:#ffdf98;font-weight:bold;margin:10px 0}
+#planner .rankStep{font-size:13px;padding:7px 6px;color:#bfcdd3;background:#112934;border-left:3px solid #3b5968;margin:4px 0}
+#planner .rankStep.attained{color:#ffdfa2;border-left-color:#e6b769;background:#25484a}
+#planner .rankStep span{float:right;font-size:12px}
+#planner #details .rankStep p{font-size:12px;color:#d8e4df;margin:4px 0 0}
+#planner .rankStep:not(.attained){opacity:.88}
+
+#details .periodRow{display:block;width:100%;padding:7px 10px;margin:5px 0;text-align:left;font-weight:400;border:1px solid #5d7b803f;background:#0e2532;box-shadow:none}
+#details .periodRow:hover,#details .periodRow.current{border-color:#d8ba75;background:#25454d}
+#details .periodRow span{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px}
+#details .periodRow span:last-child{font-size:12px;color:#c4dede}
+#details .periodRow span small{font-size:12px}
+#details .periodRow b{color:#e0f5ee}
+#details .periodRow strong{color:#ffe19e;text-align:right}
+#details .periodRow i,#details .periodRow em{height:5px;display:block;border-radius:1px}
+#details .periodRow i{background:#091923;margin:6px 0}
+#details .periodRow em{background:linear-gradient(90deg,#489e91,#93e5c5)}
+#details .periodRow.current em{background:linear-gradient(90deg,#be8037,#ffe2a0)}
+#details .opening{margin-top:6px;border-top:1px solid #dee9ca42}
+#details .opening .amount{margin:2px 0;border:0}
+#details .opening small{font-size:12px;color:#c4dede}
+
+#townUI #details .doorSide>span{min-width:54px;font-size:13px;color:#f5dca6}
+#townUI #details .doorSide button{font-size:12px}
+
+/* The same history is visible on the street, during a move and at work. */
+#details .personalLog{margin:7px 0}
+#details .personalLog h3{margin:6px 0}
+#details .personalLog>div{border-top:1px solid #80999145;padding:5px 0}
+#details .personalLog>div>span{display:flex;justify-content:space-between;color:#f0f4ea;font-size:12px}
+#details .personalLog b{color:#ffdb97}
+#details .personalLog small{display:block;color:#bcd6d8;font-size:12px;margin-top:3px}
+#details .guestHead.neighbor{font-size:13px;line-height:1.6;gap:9px;margin:8px 0 2px}
+#details .friendLog{border:1px solid #af92575e;background:#081a236e;padding:6px 8px;margin:8px 0}
+#details .friendLog .guestHead{gap:7px;color:#ffe3a9;margin-bottom:1px}
+#details .friendLog .guestHead>span:last-child{margin-left:auto;color:#cfdbc8;font-size:12px}
+#details .friendLog .avatar{width:35px;height:36px}
+#details .friendLog h3{font-size:0;margin:0 0 5px}
+#details .friendLog h3 span{font-size:12px;color:#f0d297}
+
+.home .beginJourney{display:flex;gap:14px;justify-content:center;align-items:stretch}
+.home .beginJourney .start{min-width:210px;max-width:365px;padding:9px 25px;font:700 22px/1.35 "Malgun Gothic",Gulim,sans-serif;overflow-wrap:anywhere}
+.home .beginJourney button.openTown{display:flex;align-items:center;text-align:left;gap:10px;padding:6px 22px 6px 8px;color:#ffe3a7;background:linear-gradient(#39645b,#163c3e);box-shadow:inset 0 0 0 2px #173234,0 3px 6px #22130e70;border-color:#f6d89f;text-shadow:1px 1px #0b1423}
+.home .beginJourney button.openTown:hover{background:linear-gradient(#507b64,#165353);color:#fff4c2;box-shadow:inset 0 0 0 2px #213639,0 0 10px #ffde95aa}
+.home .beginJourney button.openTown img{height:62px;width:65px;object-fit:contain}
+.home .beginJourney button.openTown small{display:block;font-size:13px;font-weight:400;color:#fbf6e5;max-width:225px}
+#townUI #vcoach{display:flex;position:absolute;top:126px;left:15px;align-items:center;gap:7px;font-size:14px;max-width:calc(100% - 380px);pointer-events:none}
+#townUI #vcoach button{pointer-events:auto;font-size:13px;padding:5px 8px;white-space:nowrap}
+#townUI #vcoach:has(b){background:linear-gradient(90deg,#123131f5,#102834f0);border:1px solid #e4c58196;box-shadow:0 1px 4px #10111580;border-radius:4px;padding:6px 7px 6px 12px;color:#eaf5ec}
+#townUI #vcoach b{font-weight:700;color:#ffdb8b;border-right:1px solid #e5d5b557;padding-right:10px;white-space:nowrap}
+#townUI #vcoach span{padding:0 4px;word-break:keep-all}
+#townUI #vcoach[hidden]{display:none}
+#vhead [data-v=promote]{display:block;width:100%;margin-top:7px}
+#vhead .vrow{display:flex;align-items:center;gap:8px;margin-top:5px}
+#vhead .vrow .vbar{flex:1;margin-top:0}
+#vhead [data-v=towns]{flex:none;padding:1px 8px;font-size:12px}
+#details .ledgerTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+/* 흥·난장 · 날씨 · 시세 (market.js · almanac.js) */
+#vclock .heung{white-space:nowrap}
+#vclock .heung i{display:inline-block;vertical-align:middle;margin-left:4px;width:42px;height:6px;border-radius:3px;background:#0007;box-shadow:inset 0 0 0 1px #faffdd40;overflow:hidden}
+#vclock .heung em{display:block;height:100%;background:linear-gradient(90deg,#e8a33a,#ff6a3d)}
+#townUI #vclock.nanjang{background:linear-gradient(100deg,#7a1f1af5,#a8461cf5 55%,#6b2a12f5);border-color:#ffd27a;box-shadow:0 0 0 2px #3a0f0a,0 0 14px #ff9c4a99}
+#vclock .nanjang{white-space:nowrap;color:#fff2c4}
+#vclock .nanjang b{color:#ffe27a}
+#vclock .almanac .sky{font-style:normal}
+#vclock .almanac .sky.k1{color:#9fd4ff}
+#vclock .almanac .sky.k2{color:#fff}
+#ledger .sise{font-style:normal;font-size:12px;margin-left:1px}
+#ledger .sise.up{color:#ff9a84}
+#ledger .sise.down{color:#8fd2ff}
+/* 길 끊김 (건-26) */
+#details .cutHint{color:#ffb4a0;font-size:12px;font-weight:bold;margin:6px 0}
